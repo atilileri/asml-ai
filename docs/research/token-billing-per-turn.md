@@ -14,9 +14,9 @@ Three rules carry the whole slide, and all three are documented by all three pro
 2. **Last turn's OUTPUT becomes this turn's INPUT — and it is cacheable.** Assistant text is not free after it is generated; it is billed once as output, then re-billed on every later call as input (cached input once it is inside a cached prefix). Anthropic's multi-turn table shows `Asst(2)` being *written to cache* on the request after it was generated ([Anthropic, Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 3. **The cache is a strict PREFIX match, so an edit at position 0 kills everything downstream.** OpenAI: "Cache reuse requires the entire rendered prefix to match. If content or a relevant setting changes before a breakpoint, the prefix after that change cannot match the existing cache entry" ([OpenAI, Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)). Anthropic: "Changes at each level invalidate that level and all subsequent levels" ([Anthropic, Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 
-**Model the deck on GPT-5.4.** It is a documented, currently-priced model ($2.50 / $0.25 / $15.00 per MTok, [OpenAI pricing](https://developers.openai.com/api/docs/pricing)) whose numbers already match `src/lib/asml-ai/rates.ts`, its caching is fully automatic (no breakpoints to explain), and — critically for a three-colour slide — **it has no cache-write SKU**, so every token is exactly one of three prices. Anthropic and OpenAI's *newer* models both add a fourth price (the 1.25× cache write), which would make the "fresh" colour on the invalidation turn cost 1.25×, not 1×.
+**Model the deck on GPT-5.4.** It is a documented, currently-priced model ($2.50 / $0.25 / $15.00 per MTok, [OpenAI pricing](https://developers.openai.com/api/docs/pricing)) whose numbers already match `src/lib/rates.ts`, its caching is fully automatic (no breakpoints to explain), and — critically for a three-colour slide — **it has no cache-write SKU**, so every token is exactly one of three prices. Anthropic and OpenAI's *newer* models both add a fourth price (the 1.25× cache write), which would make the "fresh" colour on the invalidation turn cost 1.25×, not 1×.
 
-**One correction to the deck's own comment.** `src/lib/asml-ai/agent-loop.ts` says "OpenAI carries no write surcharge." That is true of GPT-5.4 and false of OpenAI in general: "For GPT-5.6 and later, cache writes cost 1.25× the standard, uncached input-token rate" ([OpenAI, Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)). The comment should be scoped to GPT-5.4, not to the vendor.
+**One correction to the deck's own comment.** `src/lib/agent-loop.ts` says "OpenAI carries no write surcharge." That is true of GPT-5.4 and false of OpenAI in general: "For GPT-5.6 and later, cache writes cost 1.25× the standard, uncached input-token rate" ([OpenAI, Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)). The comment should be scoped to GPT-5.4, not to the vendor.
 
 ---
 
@@ -193,7 +193,7 @@ For a designer: only four distinct stack pictures exist.
 
 ## 5. Verified against the deck's existing rate table
 
-`src/lib/asml-ai/rates.ts` uses AIC per 1M tokens where 1 AIC = 1 US cent, i.e. 250 AIC = $2.50/MTok.
+`src/lib/rates.ts` uses AIC per 1M tokens where 1 AIC = 1 US cent, i.e. 250 AIC = $2.50/MTok.
 
 | Deck row | Deck implies (USD/MTok, in / cached / out) | Primary source says | Verdict |
 |---|---|---|---|
@@ -257,6 +257,6 @@ Sources I attempted and could NOT read (flagged in §6):
 
 Repo files this research is for:
 
-- `/home/neo/projects/atilileri.github.io/src/pages/decks/asml-ai/index.astro` — the slide being fed.
-- `/home/neo/projects/atilileri.github.io/src/lib/asml-ai/rates.ts` — the deck's single rate table (three of four rows verified above).
-- `/home/neo/projects/atilileri.github.io/src/lib/asml-ai/agent-loop.ts` — the existing billing model; its "OpenAI carries no write surcharge" comment needs scoping to GPT-5.4.
+- `src/pages/index.astro` — the slide being fed.
+- `src/lib/rates.ts` — the deck's single rate table (three of four rows verified above).
+- `src/lib/agent-loop.ts` — the existing billing model; its "OpenAI carries no write surcharge" comment needs scoping to GPT-5.4.

@@ -1,0 +1,30 @@
+{
+  "name": "asml-ai",
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "test:deck": "playwright test",
+    "test:deck:goldens": "playwright test --update-snapshots",
+    "test:docker": "./scripts/playwright-docker.sh npm run test:deck",
+    "test:docker:goldens": "./scripts/playwright-docker.sh npm run test:deck:goldens"
+  },
+  "dependencies": {
+    "astro": "^6.1.5",
+    "reveal.js": "^5.2.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24.12.2",
+    "playwright": "^1.61.1",
+    "typescript": "^5.9.3"
+  }
+}

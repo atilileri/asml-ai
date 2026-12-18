@@ -1,0 +1,27 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# Local agent worktrees
+.claude/worktrees/
+
+# Playwright run artifacts (the Deck walk's goldens ARE committed; these are not)
+test-results/
+playwright-report/
